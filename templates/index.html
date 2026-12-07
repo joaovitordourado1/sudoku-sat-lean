@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sudoku por SAT</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}"></head>
+<body><main><header><small>UFC Quixadá · Lógica para Computação</small><h1>Sudoku por SAT</h1></header>
+<section aria-label="Tabuleiro"><p>Digite pistas de 1 a 9. Deixe as outras casas vazias.</p>
+<div id="grade">{% for i in range(81) %}<input aria-label="Linha {{ i // 9 + 1 }}, coluna {{ i % 9 + 1 }}" inputmode="numeric" autocomplete="off" spellcheck="false">{% endfor %}</div>
+<p class="legenda"><strong>5 Pista</strong> <span>4 Sugestão do solver</span></p>
+<div class="acoes"><button id="resolver">Resolver</button><button id="exemplo">Carregar exemplo do professor</button><button id="limpar">Limpar</button></div>
+<p id="estado" role="status" aria-live="polite">Grade vazia.</p></section>
+<details><summary>Como funciona o SAT?</summary><p>Cada casa tem nove proposições, uma por dígito. As cláusulas exigem um único dígito por casa e proíbem repetições em linhas, colunas e blocos. Cada pista exige que sua proposição seja verdadeira. Se a fórmula for satisfatível, o Glucose4 devolve um modelo: os literais positivos indicam os dígitos da solução.</p></details>
+</main><script type="application/json" id="dados">{{ exemplo|tojson }}</script><script src="{{ url_for('static', filename='grade.js') }}"></script></body></html>
